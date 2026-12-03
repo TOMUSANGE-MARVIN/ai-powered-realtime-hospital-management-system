@@ -42,3 +42,4 @@ docker-compose.override.yml
 .DS_Store
 
 
+graphify-out/

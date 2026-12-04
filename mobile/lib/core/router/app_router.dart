@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/appointments/data/booking_draft.dart';
 import '../../features/appointments/presentation/book_appointment_screen.dart';
 import '../../features/appointments/presentation/my_appointments_screen.dart';
+import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
@@ -80,7 +81,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       final authState = ref.read(authControllerProvider);
       final hasSeenWelcome = ref.read(onboardingControllerProvider);
       final location = state.matchedLocation;
-      const publicRoutes = {'/welcome', '/login', '/register'};
+      const publicRoutes = {
+        '/welcome',
+        '/login',
+        '/register',
+        '/forgot-password',
+      };
       // Readable by anyone, at any point (Register links to them).
       const legalRoutes = {'/legal/terms', '/legal/privacy'};
       if (legalRoutes.contains(location)) return null;
@@ -151,6 +157,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const WelcomeScreen(),
       ),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+      GoRoute(
+        path: '/forgot-password',
+        builder: (context, state) => ForgotPasswordScreen(
+          initialEmail: state.extra is String ? state.extra as String : '',
+        ),
+      ),
       GoRoute(
         path: '/register',
         builder: (context, state) => const RegisterScreen(),

@@ -18,7 +18,7 @@ import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
-import { useNavigate, Navigate } from "react-router"; // Import this to redirect
+import { useNavigate, Navigate, Link } from "react-router"; // Import this to redirect
 import { loginSchema } from "@/components/auth/login.schema";
 import Loader from "@/components/global/Loader";
 
@@ -214,12 +214,12 @@ const Login = () => {
                   Keep me signed in
                 </label>
               </div>
-              <button
-                type="button"
+              <Link
+                to="/forgot-password"
                 className="text-sm font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
               >
-                Forgot?
-              </button>
+                Forgot password?
+              </Link>
             </div>
             <Button
               type="submit"

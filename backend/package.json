@@ -11,6 +11,7 @@
   },
   "devDependencies": {
     "@types/bun": "latest",
+    "@types/nodemailer": "^8.0.2",
     "concurrently": "^9.2.1",
     "nodemon": "^3.1.14",
     "prisma": "^7.8.0"
@@ -39,6 +40,7 @@
     "inngest": "^3.52.6",
     "morgan": "^1.10.1",
     "multer": "^2.2.0",
+    "nodemailer": "^10.6.3",
     "socket.io": "^4.8.3",
     "uploadthing": "^7.7.4"
   }

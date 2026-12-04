@@ -8,6 +8,8 @@ import {
 export default [
   index("routes/home.tsx"),
   route("login", "routes/Login.tsx"),
+  route("forgot-password", "routes/ForgotPassword.tsx"),
+  route("reset-password", "routes/ResetPassword.tsx"),
   layout("routes/marketing/layout.tsx", [
     route("about", "routes/marketing/About.tsx"),
     route("services", "routes/marketing/Services.tsx"),

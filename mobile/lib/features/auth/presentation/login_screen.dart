@@ -117,7 +117,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ? 'Minimum 8 characters'
                         : null,
                   ),
-                  const SizedBox(height: 24),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: isLoading
+                          ? null
+                          : () => context.go(
+                              '/forgot-password',
+                              extra: _emailController.text.trim(),
+                            ),
+                      child: const Text('Forgot password?'),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
                   FilledButton(
                     onPressed: isLoading ? null : _submit,
                     child: isLoading

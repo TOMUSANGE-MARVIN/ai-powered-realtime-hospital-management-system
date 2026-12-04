@@ -10,6 +10,7 @@ import {
 } from "@polar-sh/better-auth";
 import { Polar } from "@polar-sh/sdk";
 import { prisma } from "./prisma";
+import { sendPasswordResetEmail } from "./email";
 
 export const polarClient = new Polar({
   accessToken: process.env.POLAR_ACCESS_TOKEN,
@@ -35,7 +36,23 @@ export const auth = betterAuth({
     process.env.FRONTEND_URL || "http://localhost:5173",
     "askmusawo://mobile",
   ],
-  emailAndPassword: { enabled: true },
+  emailAndPassword: {
+    enabled: true,
+    // Forgot password: the emailed link opens the web reset page, which both
+    // web and mobile users can use.
+    sendResetPassword: async ({ user, token }) => {
+      const frontend = process.env.FRONTEND_URL || "http://localhost:5173";
+      // Not awaited, so response time doesn't reveal whether an email exists.
+      void sendPasswordResetEmail(
+        user.email,
+        user.name,
+        `${frontend}/reset-password?token=${encodeURIComponent(token)}`,
+      );
+    },
+    resetPasswordTokenExpiresIn: 60 * 60,
+    // Whoever knew the old password is signed out everywhere.
+    revokeSessionsOnPasswordReset: true,
+  },
   // Brute-force protection for sign-in, sign-up and 2FA codes (E23.5). On in
   // every environment (RATE_LIMIT=off only for local test runs). Traefik sets
   // X-Real-IP to the connecting address; the client can't forge it. Limits
@@ -52,7 +69,7 @@ export const auth = betterAuth({
       "/sign-in/email": { window: 60, max: 20 },
       "/sign-up/email": { window: 600, max: 30 },
       "/two-factor/*": { window: 60, max: 10 },
-      "/forget-password": { window: 600, max: 10 },
+      "/request-password-reset": { window: 600, max: 10 },
       "/reset-password": { window: 600, max: 10 },
     },
   },

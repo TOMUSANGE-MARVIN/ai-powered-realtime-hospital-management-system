@@ -137,6 +137,11 @@ class AuthRepository {
     }
   }
 
+  /// Emails a reset link. Succeeds whether or not the account exists.
+  Future<void> requestPasswordReset(String email) async {
+    await _post('/api/auth/request-password-reset', {'email': email});
+  }
+
   Future<void> signOut() async {
     try {
       await _dio.post('/api/auth/sign-out');
